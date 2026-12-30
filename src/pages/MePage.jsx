@@ -140,7 +140,6 @@ export default function MePage({
           <span className={`badge ${currentUser.role === 'admin' ? 'badge-success' : 'badge-neutral'}`}>
             {currentUser.role === 'admin' ? 'Administrator' : 'Investor'}
           </span>
-          <span className="badge badge-neutral mono">Code: {currentUser.inviteCode}</span>
         </div>
       </div>
 

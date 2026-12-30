@@ -336,17 +336,6 @@ export const SEED_TRANSACTIONS = [
     note: '1 unit — Ntinda Apartments',
   },
   {
-    id: 'tx-5003',
-    userId: 'u-demo',
-    kind: 'Referral',
-    amount: 80000,
-    method: 'System',
-    reference: 'SR44881',
-    status: 'Completed',
-    createdAt: '2026-12-10',
-    note: '5% referral commission — Sarah Nambi',
-  },
-  {
     id: 'tx-5004',
     userId: 'u-sarah',
     kind: 'Deposit',
@@ -412,10 +401,6 @@ export const SEED_FAQS = [
   {
     q: 'How long do withdrawals take?',
     a: 'Withdrawal requests are reviewed by the finance team. Depending on platform settings, requests may process immediately or enter Pending review until approved by an administrator.',
-  },
-  {
-    q: 'How does the referral programme work?',
-    a: 'Share your invite link from the Team tab. When a new member signs up with your code and invests in a property, you automatically receive the configured referral commission percentage.',
   },
   {
     q: 'Are property titles verified before listing?',

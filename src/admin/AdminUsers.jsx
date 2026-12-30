@@ -31,7 +31,7 @@ export default function AdminUsers({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
     return users.filter(
-      (u) => !q || `${u.name} ${u.phone} ${u.inviteCode} ${u.role}`.toLowerCase().includes(q),
+      (u) => !q || `${u.name} ${u.phone} ${u.role}`.toLowerCase().includes(q),
     )
   }, [users, search])
 
@@ -67,7 +67,7 @@ export default function AdminUsers({
           <SearchIcon size={17} className="search-icon" />
           <input
             type="search"
-            placeholder="Search by name, phone, or invite code..."
+            placeholder="Search by name or phone..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -93,7 +93,6 @@ export default function AdminUsers({
                 <th>Role</th>
                 <th className="text-right">Wallet balance</th>
                 <th className="text-right">Orders</th>
-                <th className="text-right">Referrals</th>
                 <th>Status</th>
                 <th className="text-right">Actions</th>
               </tr>
@@ -101,7 +100,6 @@ export default function AdminUsers({
             <tbody>
               {filtered.map((u) => {
                 const orderCount = orders.filter((o) => o.userId === u.id).length
-                const refCount = users.filter((m) => m.invitedBy === u.inviteCode).length
                 const isSelf = u.id === currentUserId
                 return (
                   <tr key={u.id}>
@@ -118,7 +116,6 @@ export default function AdminUsers({
                     </td>
                     <td className="mono text-right">{formatUGX(u.balance)}</td>
                     <td className="mono text-right">{orderCount}</td>
-                    <td className="mono text-right">{refCount}</td>
                     <td>
                       <span className={`badge badge-sm ${u.status === 'active' ? 'badge-success' : 'badge-danger'}`}>
                         {u.status === 'active' ? 'Active' : 'Suspended'}

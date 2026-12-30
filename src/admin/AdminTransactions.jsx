@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { CheckIcon, CloseIcon, SlidersIcon } from '../components/Icons'
 import { formatDate, formatUGX } from '../data/seedData'
 
-const TX_TABS = ['Pending', 'All', 'Deposit', 'Withdraw', 'Invest', 'Payout', 'Referral', 'Adjustment']
+const TX_TABS = ['Pending', 'All', 'Deposit', 'Withdraw', 'Invest', 'Payout', 'Adjustment']
 
 export default function AdminTransactions({
   transactions,

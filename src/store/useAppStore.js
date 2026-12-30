@@ -112,7 +112,7 @@ export function useAppStore() {
   }, [state.users])
 
   const register = useCallback(
-    ({ name, phone, password, inviteCode }) => {
+    ({ name, phone, password }) => {
       const cleanPhone = String(phone || '').trim()
       const cleanName = String(name || '').trim()
       if (cleanName.length < 2) return { ok: false, error: 'Enter your full name.' }
@@ -125,10 +125,6 @@ export function useAppStore() {
       if (state.users.some((u) => u.phone === cleanPhone)) {
         return { ok: false, error: 'An account with this phone number already exists.' }
       }
-      const cleanInvite = String(inviteCode || '').trim().toUpperCase()
-      const referrer = cleanInvite
-        ? state.users.find((u) => u.inviteCode.toUpperCase() === cleanInvite)
-        : null
       const newUser = {
         id: makeId('u'),
         name: cleanName,
@@ -138,7 +134,7 @@ export function useAppStore() {
         status: 'active',
         balance: 0,
         inviteCode: 'SR' + cleanPhone.slice(-5),
-        invitedBy: referrer ? referrer.inviteCode : null,
+        invitedBy: null,
         joinedAt: todayISO(),
       }
       setState((prev) => ({
@@ -244,41 +240,14 @@ export function useAppStore() {
         note: `${qty} unit${qty > 1 ? 's' : ''} — ${prop.title}`,
       }
 
-      setState((prev) => {
-        const rate = Number(prev.settings.referralRate) || 0
-        const referrer = currentUser.invitedBy
-          ? prev.users.find((u) => u.inviteCode === currentUser.invitedBy)
-          : null
-        const bonus = referrer && rate > 0 ? Math.round((totalCost * rate) / 100) : 0
-
-        const users = prev.users.map((u) => {
-          if (u.id === currentUser.id) return { ...u, balance: u.balance - totalCost }
-          if (referrer && u.id === referrer.id && bonus > 0) return { ...u, balance: u.balance + bonus }
-          return u
-        })
-
-        const newTxs = [investTx]
-        if (referrer && bonus > 0) {
-          newTxs.unshift({
-            id: makeId('tx'),
-            userId: referrer.id,
-            kind: 'Referral',
-            amount: bonus,
-            method: 'System',
-            reference: currentUser.inviteCode,
-            status: 'Completed',
-            createdAt: todayISO(),
-            note: `${rate}% referral commission — ${currentUser.name}`,
-          })
-        }
-
-        return {
-          ...prev,
-          users,
-          orders: [order, ...prev.orders],
-          transactions: [...newTxs, ...prev.transactions],
-        }
-      })
+      setState((prev) => ({
+        ...prev,
+        users: prev.users.map((u) =>
+          u.id === currentUser.id ? { ...u, balance: u.balance - totalCost } : u,
+        ),
+        orders: [order, ...prev.orders],
+        transactions: [investTx, ...prev.transactions],
+      }))
 
       return { ok: true, order }
     },

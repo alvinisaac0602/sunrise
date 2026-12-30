@@ -4,17 +4,15 @@ import { ArrowRightIcon, ShieldIcon } from '../components/Icons'
 
 export default function AuthPage({
   settings,
-  initialInviteCode = '',
   onLogin,
   onRegister,
   onDemoInvestor,
   onOpenAdmin,
 }) {
-  const [mode, setMode] = useState(initialInviteCode ? 'register' : 'login')
+  const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
-  const [inviteCode, setInviteCode] = useState(initialInviteCode)
   const [error, setError] = useState('')
 
   const handleSubmit = (e) => {
@@ -23,7 +21,7 @@ export default function AuthPage({
     const res =
       mode === 'login'
         ? onLogin(phone, password)
-        : onRegister({ name, phone, password, inviteCode })
+        : onRegister({ name, phone, password })
     if (!res.ok) setError(res.error)
   }
 
@@ -65,8 +63,8 @@ export default function AuthPage({
                 <span>Local settlement</span>
               </div>
               <div>
-                <strong>{settings.referralRate}%</strong>
-                <span>Referral rate</span>
+                <strong>Verified</strong>
+                <span>Title checks</span>
               </div>
             </div>
           </div>
@@ -151,18 +149,6 @@ export default function AuthPage({
                 required
               />
             </label>
-
-            {mode === 'register' && (
-              <label className="field">
-                <span>Invite code (optional)</span>
-                <input
-                  type="text"
-                  placeholder="e.g. SR12345"
-                  value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value)}
-                />
-              </label>
-            )}
 
             {error && <p className="inline-error">{error}</p>}
 

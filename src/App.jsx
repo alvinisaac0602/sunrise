@@ -8,7 +8,6 @@ import {
   HomeIcon,
   OrdersIcon,
   ShieldIcon,
-  TeamIcon,
   UserIcon,
   WalletIcon,
 } from './components/Icons'
@@ -17,7 +16,6 @@ import HomePage from './pages/HomePage'
 import PropertyDetailPage from './pages/PropertyDetailPage'
 import OrdersPage from './pages/OrdersPage'
 import ChatPage from './pages/ChatPage'
-import TeamPage from './pages/TeamPage'
 import WalletPage from './pages/WalletPage'
 import MePage from './pages/MePage'
 import AdminApp from './admin/AdminApp'
@@ -27,21 +25,12 @@ const NAV_TABS = [
   { id: 'home', label: 'Home', icon: HomeIcon },
   { id: 'order', label: 'Orders', icon: OrdersIcon },
   { id: 'chat', label: 'Chat', icon: ChatIcon },
-  { id: 'team', label: 'Team', icon: TeamIcon },
   { id: 'wallet', label: 'Wallet', icon: WalletIcon },
   { id: 'me', label: 'Me', icon: UserIcon },
 ]
 
 const getRoute = () =>
   window.location.pathname.startsWith('/admin') ? 'admin' : 'app'
-
-const getInitialInvite = () => {
-  try {
-    return new URLSearchParams(window.location.search).get('invite_code') || ''
-  } catch {
-    return ''
-  }
-}
 
 export default function App() {
   const store = useAppStore()
@@ -51,7 +40,6 @@ export default function App() {
   const [tab, setTab] = useState('home')
   const [selectedPropertyId, setSelectedPropertyId] = useState(null)
   const [prefillDeposit, setPrefillDeposit] = useState('')
-  const [inviteCode] = useState(getInitialInvite)
   const [toasts, setToasts] = useState([])
 
   useEffect(() => {
@@ -137,7 +125,6 @@ export default function App() {
       <>
         <AuthPage
           settings={state.settings}
-          initialInviteCode={inviteCode}
           onLogin={(phone, pw) => {
             const res = store.login(phone, pw)
             if (res.ok) pushToast(`Welcome back, ${res.user.name}`, 'success')
@@ -271,16 +258,6 @@ export default function App() {
                   store.sendChatMessage(text)
                   pushToast('Message sent to support desk', 'info')
                 }}
-              />
-            )}
-
-            {tab === 'team' && (
-              <TeamPage
-                currentUser={currentUser}
-                users={state.users}
-                orders={state.orders}
-                transactions={state.transactions}
-                referralRate={state.settings.referralRate}
               />
             )}
 

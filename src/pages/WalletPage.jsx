@@ -7,7 +7,7 @@ import {
 } from '../data/seedData'
 
 const QUICK_AMOUNTS = [500000, 1000000, 2500000, 5000000]
-const TX_FILTERS = ['All', 'Deposit', 'Withdraw', 'Invest', 'Payout', 'Referral', 'Adjustment']
+const TX_FILTERS = ['All', 'Deposit', 'Withdraw', 'Invest', 'Payout', 'Adjustment']
 
 export default function WalletPage({
   currentUser,

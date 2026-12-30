@@ -62,7 +62,6 @@ export default function AdminSettings({
     e.preventDefault()
     onUpdateSettings({
       ...draftSettings,
-      referralRate: Math.max(0, Math.min(50, Number(draftSettings.referralRate) || 0)),
       minDeposit: Math.max(0, Number(draftSettings.minDeposit) || 0),
       minWithdraw: Math.max(0, Number(draftSettings.minWithdraw) || 0),
     })
@@ -250,19 +249,8 @@ export default function AdminSettings({
           </label>
 
           <div className="form-divider" />
-          <h3>Wallet &amp; Referral Rules</h3>
-          <div className="form-grid-3">
-            <label className="field">
-              <span>Referral commission (%)</span>
-              <input
-                type="number"
-                min="0"
-                max="50"
-                className="mono"
-                value={draftSettings.referralRate}
-                onChange={(e) => setDraftSettings({ ...draftSettings, referralRate: e.target.value })}
-              />
-            </label>
+          <h3>Wallet Rules</h3>
+          <div className="form-grid-2">
             <label className="field">
               <span>Min deposit (UGX)</span>
               <input

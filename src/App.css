@@ -1754,41 +1754,6 @@ textarea {
   flex: 1;
 }
 
-/* Team */
-.invite-card {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-}
-
-.invite-code-box {
-  padding: 16px;
-  border-radius: 12px;
-  background: var(--brand-soft);
-  border: 1px solid #cce0d9;
-  text-align: center;
-}
-
-.invite-code {
-  display: block;
-  margin-top: 6px;
-  font-size: 1.55rem;
-  letter-spacing: 0.08em;
-  color: var(--brand);
-}
-
-.invite-link-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.invite-link-row {
-  display: flex;
-  gap: 10px;
-}
-
 /* Wallet */
 .wallet-layout {
   display: grid;
@@ -2813,8 +2778,7 @@ textarea {
 
   .home-hero,
   .detail-layout,
-  .wallet-layout,
-  .invite-card {
+  .wallet-layout {
     grid-template-columns: 1fr;
   }
 
@@ -2864,10 +2828,6 @@ textarea {
   .wallet-pill {
     font-size: 0.78rem;
     padding: 6px 10px;
-  }
-
-  .invite-link-row {
-    flex-direction: column;
   }
 
   .me-tile-grid {
